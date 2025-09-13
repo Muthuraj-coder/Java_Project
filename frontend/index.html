@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participant Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Participant Management System</h1>
+            <p class="subtitle">Technical Fest Registration Portal</p>
+        </header>
+        
+        <main>
+            <div class="registration-section">
+                <h2>Register New Participant</h2>
+                <form id="participantForm" class="participant-form">
+                    <div class="form-group">
+                        <label for="name">Participant Name *</label>
+                        <input type="text" id="name" name="name" required 
+                               placeholder="Enter participant name (min 2 characters)">
+                        <small class="help-text">Minimum 2 characters required</small>
+                    </div>
+
+                    <div class="marks-section">
+                        <h3>Theory Marks (0-50 each)</h3>
+                        <div class="marks-row">
+                            <div class="form-group">
+                                <label for="theoryMark1">Theory Mark 1 *</label>
+                                <input type="number" id="theoryMark1" name="theoryMark1" 
+                                       min="0" max="50" required placeholder="0-50">
+                            </div>
+                            <div class="form-group">
+                                <label for="theoryMark2">Theory Mark 2 *</label>
+                                <input type="number" id="theoryMark2" name="theoryMark2" 
+                                       min="0" max="50" required placeholder="0-50">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="marks-section">
+                        <h3>Practical Marks (0-100 each)</h3>
+                        <div class="marks-row">
+                            <div class="form-group">
+                                <label for="practicalMark1">Practical Mark 1 *</label>
+                                <input type="number" id="practicalMark1" name="practicalMark1" 
+                                       min="0" max="100" required placeholder="0-100">
+                            </div>
+                            <div class="form-group">
+                                <label for="practicalMark2">Practical Mark 2 *</label>
+                                <input type="number" id="practicalMark2" name="practicalMark2" 
+                                       min="0" max="100" required placeholder="0-100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sportsQuotaPresent">Sports Quota *</label>
+                        <select id="sportsQuotaPresent" name="sportsQuotaPresent" required>
+                            <option value="">Select sports quota status</option>
+                            <option value="Yes">Yes - Sports Quota (Pass ≥ 70)</option>
+                            <option value="No">No - Regular (Pass ≥ 75)</option>
+                        </select>
+                        <small class="help-text">Sports quota participants need ≥70 total, others need ≥75</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submitBtn">
+                            Register Participant
+                        </button>
+                        <button type="reset" class="btn-secondary">
+                            Clear Form
+                        </button>
+                    </div>
+                </form>
+
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Processing registration...</p>
+                </div>
+
+                <div id="result" class="result hidden"></div>
+            </div>
+
+            <div class="participants-section">
+                <div class="section-header">
+                    <h2>Registered Participants</h2>
+                    <div class="section-actions">
+                        <button id="refreshList" class="btn-secondary">Refresh List</button>
+                        <button id="testConnection" class="btn-info">Test DB Connection</button>
+                    </div>
+                </div>
+
+                <div id="participantsList" class="participants-list">
+                    <div class="empty-state">
+                        <p>No participants registered yet. Add the first participant above!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-cases-section">
+                <h2>Quick Test Cases</h2>
+                <div class="test-cases">
+                    <div class="test-case">
+                        <h4>Test Case 1: Veena (Expected: PASS)</h4>
+                        <p>Theory: 30, 20 | Practical: 40, 60 | Sports Quota: No</p>
+                        <button class="btn-test" onclick="fillTestCase1()">Fill Form</button>
+                    </div>
+                    <div class="test-case">
+                        <h4>Test Case 2: Invalid Input</h4>
+                        <p>Empty name (should show validation error)</p>
+                        <button class="btn-test" onclick="fillTestCase2()">Fill Form</button>
+                    </div>
+                    <div class="test-case">
+                        <h4>Test Case 3: Arjun (Expected: PASS)</h4>
+                        <p>Theory: 35, 40 | Practical: 55, 60 | Sports Quota: Yes</p>
+                        <button class="btn-test" onclick="fillTestCase3()">Fill Form</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Participant Management System | Technical Fest Portal</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
